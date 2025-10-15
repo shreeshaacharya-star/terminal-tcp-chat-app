@@ -6,7 +6,7 @@ import { User, Group } from "./models";
  * It is essentially need to be a singleton.
  */
 
-class Server {
+export class Server {
   users: User[] = [];
   groups: Group[] = [];
   port: number = 3099;
@@ -23,10 +23,9 @@ class Server {
       // Handle incoming data from the client
       socket.on("data", (data) => {
         const message = data.toString().trim();
-        console.log(`Received: ${message}`);
-
-        // Echo the message back to the client
-        socket.write(`Server received: ${message}\n`);
+        // Parse this json and get the DTO object.
+        // extract the type, and resoure and figure out the handler to call
+        // invoke the handler.
       });
 
       // Handle client disconnection
@@ -46,7 +45,7 @@ class Server {
    */
   start() {
     // Start listening
-    this.server.listen(this.port, () => {
+    this.server.listen(this.port, '0.0.0.0', () => {
       console.log(`TCP server is running on port ${this.port}`);
     });
   }
