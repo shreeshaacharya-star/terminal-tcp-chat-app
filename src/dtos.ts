@@ -1,3 +1,5 @@
+import { Message, Group, User } from './models';
+
 export interface DTOBase {
   username: string;
   authToken?: string;
@@ -53,7 +55,7 @@ export interface GETGroupDTO extends DTOBase {
 
 // --------------
 
-export interface ErrorMessage {
+export interface ErrorResponseDTO {
   status: 'error';
   message: string;
   requestId: string;
@@ -69,7 +71,7 @@ export type CreateUserResponseDTO =
         username: string;
       };
     } & RequestId)
-  | ErrorMessage;
+  | ErrorResponseDTO;
 
 export type GetUserResponseDTO =
   | ({
@@ -78,13 +80,13 @@ export type GetUserResponseDTO =
         username: string;
       };
     } & RequestId)
-  | ErrorMessage;
+  | ErrorResponseDTO;
 
 export type CreateMessageResponseDTO =
   | ({
       status: 'success';
     } & RequestId)
-  | ErrorMessage;
+  | ErrorResponseDTO;
 
 export type GetMessageResponseDTO =
   | ({
@@ -94,7 +96,7 @@ export type GetMessageResponseDTO =
         messages: Message[];
       };
     } & RequestId)
-  | ErrorMessage;
+  | ErrorResponseDTO;
 
 export type CreateGroupResponseDTO =
   | ({
@@ -104,7 +106,7 @@ export type CreateGroupResponseDTO =
         groupName: string;
       };
     } & RequestId)
-  | ErrorMessage;
+  | ErrorResponseDTO;
 
 export type GETGroupResponseDTO =
   | ({
@@ -113,4 +115,4 @@ export type GETGroupResponseDTO =
         groups: Group[];
       };
     } & RequestId)
-  | ErrorMessage;
+  | ErrorResponseDTO;
