@@ -1,5 +1,5 @@
-import net from 'net';
-import { User, Group } from './models';
+import net from "net";
+import { User, Group } from "./models";
 
 /**
  * Server class encapsulates the chat server implementation
@@ -18,10 +18,10 @@ class Server {
     }
 
     this.server = net.createServer((socket) => {
-      console.log('Client connected:', socket.remoteAddress, socket.remotePort);
+      console.log("Client connected:", socket);
 
       // Handle incoming data from the client
-      socket.on('data', (data) => {
+      socket.on("data", (data) => {
         const message = data.toString().trim();
         console.log(`Received: ${message}`);
 
@@ -30,13 +30,13 @@ class Server {
       });
 
       // Handle client disconnection
-      socket.on('end', () => {
-        console.log('Client disconnected.');
+      socket.on("end", () => {
+        console.log("Client disconnected.");
       });
 
       // Handle errors
-      socket.on('error', (err) => {
-        console.error('Socket error:', err.message);
+      socket.on("error", (err) => {
+        console.error("Socket error:", err.message);
       });
     });
   }

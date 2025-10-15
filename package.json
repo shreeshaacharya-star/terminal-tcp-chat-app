@@ -20,5 +20,12 @@
   "homepage": "https://github.com/shripada/cc6-chatapp#readme",
   "dependencies": {
     "@types/node": "24.7.2"
+  },
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
   }
 }
