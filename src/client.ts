@@ -1,4 +1,5 @@
 import net from "net";
+import type { GetUserDto } from "./dtos";
 
 // Server details
 const HOST = "127.0.0.1";
@@ -32,3 +33,14 @@ client.on("end", () => {
 client.on("error", (err) => {
   console.error("Client error:", err.message);
 });
+
+const getUserDTO: GetUserDto = {
+  type: "GET",
+  resource: "user",
+  data: {
+    username: "Manikanta",
+  },
+  username: "Manikanta",
+  requestId: "12345",
+};
+client.write(JSON.stringify(getUserDTO));

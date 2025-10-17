@@ -1,62 +1,43 @@
-import { Message, Group, User } from './models';
+import { Message, Group, User } from "./models";
 
-export interface DTOBase {
+type DTOType = "GET" | "POST" | "DELETE" | "UPDATE";
+
+export interface BaseRequestDto<T extends DTOType, R extends string, D> {
   username: string;
   authToken?: string;
   requestId: string;
+  type: T;
+  resource: R;
+  data: D;
 }
 
-export interface CreateUserDTO extends DTOBase {
-  type: 'POST';
-  resource: 'user';
-  data: {
-    username: string;
-  };
-}
+export interface CreateUserDto
+  extends BaseRequestDto<"POST", "user", { username: string }> {}
+export interface GetUserDto
+  extends BaseRequestDto<"GET", "user", { username: string }> {}
 
-export interface GETUserDTO extends DTOBase {
-  type: 'GET';
-  resource: 'user';
-  data: {
-    username: string;
-  };
-}
+export interface CreateMessageDto
+  extends BaseRequestDto<
+    "POST",
+    "message",
+    { groupId: string; text: string }
+  > {}
+export interface GetMessageDto
+  extends BaseRequestDto<"GET", "message", { groupId: string }> {}
 
-export interface CreateMessageDTO extends DTOBase {
-  type: 'POST';
-  resource: 'message';
-  data: {
-    groupId: string;
-    text: string;
-  };
-}
-
-export interface GETMessageDTO extends DTOBase {
-  type: 'GET';
-  resource: 'message';
-  data: {
-    groupId: string;
-  };
-}
-
-export interface CreateGroupDTO extends DTOBase {
-  type: 'POST';
-  resource: 'group';
-  data: {
-    groupId: string;
-    text: string;
-  };
-}
-
-export interface GETGroupDTO extends DTOBase {
-  type: 'GET';
-  resource: 'group';
-}
+export interface CreateGroupDto
+  extends BaseRequestDto<"POST", "group", { groupId: string; text: string }> {}
+export interface GetGroupDto
+  extends BaseRequestDto<"GET", "group", undefined> {}
 
 // --------------
 
+export type BaseResponseDto =
+  | { status: "success"; data: {} }
+  | { status: "error"; message: string };
+
 export interface ErrorResponseDTO {
-  status: 'error';
+  status: "error";
   message: string;
   requestId: string;
 }
@@ -66,7 +47,7 @@ export interface RequestId {
 
 export type CreateUserResponseDTO =
   | ({
-      status: 'success';
+      status: "success";
       data: {
         username: string;
       };
@@ -75,7 +56,7 @@ export type CreateUserResponseDTO =
 
 export type GetUserResponseDTO =
   | ({
-      status: 'success';
+      status: "success";
       data: {
         username: string;
       };
@@ -84,13 +65,13 @@ export type GetUserResponseDTO =
 
 export type CreateMessageResponseDTO =
   | ({
-      status: 'success';
+      status: "success";
     } & RequestId)
   | ErrorResponseDTO;
 
 export type GetMessageResponseDTO =
   | ({
-      status: 'success';
+      status: "success";
       data: {
         groupId: string;
         messages: Message[];
@@ -100,7 +81,7 @@ export type GetMessageResponseDTO =
 
 export type CreateGroupResponseDTO =
   | ({
-      status: 'success';
+      status: "success";
       data: {
         groupId: string;
         groupName: string;
@@ -110,7 +91,7 @@ export type CreateGroupResponseDTO =
 
 export type GETGroupResponseDTO =
   | ({
-      status: 'success';
+      status: "success";
       data: {
         groups: Group[];
       };

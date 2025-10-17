@@ -1,5 +1,7 @@
 import net from "net";
 import { User, Group } from "./models";
+import { router } from "./router";
+import type { GetUserDto } from "./dtos";
 
 /**
  * Server class encapsulates the chat server implementation
@@ -18,14 +20,16 @@ export class Server {
     }
 
     this.server = net.createServer((socket) => {
-      console.log("Client connected:", socket);
+      console.log("Client connected:", socket.remotePort);
 
       // Handle incoming data from the client
       socket.on("data", (data) => {
         const message = data.toString().trim();
         // Parse this json and get the DTO object.
+        const DTO: GetUserDto = JSON.parse(message);
         // extract the type, and resoure and figure out the handler to call
         // invoke the handler.
+        router[DTO.resource][DTO.type](this, socket, DTO);
       });
 
       // Handle client disconnection
@@ -45,11 +49,12 @@ export class Server {
    */
   start() {
     // Start listening
-    this.server.listen(this.port, '0.0.0.0', () => {
+    this.server.listen(this.port, "0.0.0.0", () => {
       console.log(`TCP server is running on port ${this.port}`);
     });
   }
 }
 
 const chatServer = new Server();
+chatServer.users[0] = new User("1", "Prajeeth", new net.Socket());
 chatServer.start();
