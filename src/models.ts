@@ -10,7 +10,7 @@ export class User extends Identifiable {
   constructor(
     identifier: string,
     public userName: string,
-    public socket: Socket
+    public socket?: Socket
   ) {
     super(identifier);
   }
