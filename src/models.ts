@@ -1,47 +1,83 @@
-import { Socket } from 'net';
+import type { Socket } from "net";
 
-abstract class Identifiable {
-  get id(): string {
-    return this.identifier;
-  }
-  constructor(private identifier: string) {}
-}
-export class User extends Identifiable {
+export class User {
   constructor(
-    identifier: string,
-    public userName: string,
-    public socket: Socket
-  ) {
-    super(identifier);
+    private _id: number,
+    private _username: string,
+    private _socket: Socket
+  ) {}
+
+  public get id(): number {
+    return this._id;
+  }
+
+  public get username(): string {
+    return this._username;
+  }
+
+  public get socket(): Socket {
+    return this._socket;
   }
 }
 
-export class Message extends Identifiable {
+export class Message {
   constructor(
-    identfier: string,
-    public text: string,
-    public sender: User,
-    public receiver: Group
-  ) {
-    super(identfier);
+    private _id: number,
+    private _from: User,
+    private _to: Group,
+    private _text: string,
+    private _time: Date
+  ) {}
+
+  public get id(): number {
+    return this._id;
+  }
+
+  public get from(): User {
+    return this._from;
+  }
+
+  public get to(): Group {
+    return this._to;
+  }
+
+  public get text(): string {
+    return this._text;
+  }
+
+  public get time(): Date {
+    return this._time;
   }
 }
 
-export class Group extends Identifiable {
-  messages: Message[] = [];
-  constructor(identifier: string, private name: string) {
-    super(identifier);
+export class Group {
+  constructor(
+    private _id: number,
+    private _members: User[],
+    private _messages: Message[],
+    private _groupname?: string
+  ) {}
+
+  public get id(): number {
+    return this._id;
   }
 
-  getMessages(): Message[] {
-    return this.messages;
+  public get members(): User[] {
+    return this._members;
   }
 
-  addMessage(message: Message) {
-    this.messages.push(message);
+  public get messages(): Message[] {
+    return this._messages;
   }
 
-  getName(): string {
-    return this.name;
+  public getGroupName(userId: number): string {
+    if (this._groupname) {
+      return this._groupname;
+    }
+
+    const otherMemberName = this._members
+      .filter((member) => userId !== member.id)
+      .at(0)?.username;
+    return otherMemberName ?? "No other Member";
   }
 }
